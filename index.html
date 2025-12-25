@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MARS — Kirish</title>
+ <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">MARS<span class="degree">°</span></div>
+    <div class="lang"><span class="globe">🌐</span>&nbsp;O'zb</div>
+  </header>
+
+  <main class="stage">
+    <div class="login-card" role="region" aria-labelledby="welcome">
+      <div class="card-inner">
+        <div class="card-brand">
+          <div class="brand-left">MARS<span class="degree">°</span></div>
+          <a class="offer" href="#" aria-label="Offerta imzolash">Offerta imzolash ↗</a>
+        </div>
+
+        <h1 id="welcome" class="title">Spacega xush kelibsiz</h1>
+
+        <div class="tabs" role="tablist" aria-label="Foydalanuvchi turi">
+          <button class="tab active" data-target="student" role="tab" aria-selected="true">O‘quvchiman</button>
+          <button class="tab" data-target="parent" role="tab">Ota-onaman</button>
+        </div>
+
+        <form class="login-form" onsubmit="return false;" aria-labelledby="welcome">
+          <label class="visually-hidden" for="login">Modme Id or Phone number</label>
+          <input id="login" class="input" type="text" placeholder="Modme Id or Phone number" />
+
+          <label class="visually-hidden" for="password">Password</label>
+          <div class="password-wrap">
+            <input id="password" class="input" type="password" placeholder="Password" />
+            <button id="togglePwd" class="eye-btn" type="button" aria-label="Parol ko'rsatish">
+              <!-- simple eye icon -->
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 5C7 5 2.73 8.11 1 12c1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.2"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="qr">QR code orqali kirish</div>
+
+          <button class="confirm" type="submit">Подтвердить</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="page-footer" aria-hidden="true">
+    <!-- reserved for background or extra info -->
+  </footer>
+
+  <script>
+    // Toggle password visibility
+    const pwd = document.getElementById('password');
+    const toggle = document.getElementById('togglePwd');
+    let visible = false;
+    toggle.addEventListener('click', () => {
+      visible = !visible;
+      pwd.type = visible ? 'text' : 'password';
+      // simple visual feedback by rotating the icon
+      toggle.style.transform = visible ? 'rotate(20deg)' : 'rotate(0deg)';
+    });
+
+    // Tabs behaviour
+    const tabs = document.querySelectorAll('.tab');
+    tabs.forEach(t => {
+      t.addEventListener('click', () => {
+        tabs.forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        // if you need to change placeholders or form action per tab, do here
+        const target = t.dataset.target;
+        if (target === 'student') {
+          document.getElementById('login').placeholder = 'Modme Id or Phone number';
+        } else {
+          document.getElementById('login').placeholder = 'Ota/onam ID yoki telefon';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
